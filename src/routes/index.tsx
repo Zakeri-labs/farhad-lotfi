@@ -173,25 +173,48 @@ function HomePage() {
             <h2 className="mt-4 font-display text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.1]">{t("path.title")}</h2>
             <p className="mt-4 text-base text-muted-foreground">{t("path.sub")}</p>
           </Reveal>
-          <div className="mt-12 lg:grid lg:grid-cols-4 lg:gap-6 flex gap-4 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 lg:overflow-visible lg:mx-0 lg:px-0 pb-2">
+          {/* Mobile: horizontal scroll */}
+          <div className="lg:hidden mt-12 flex gap-4 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 pb-2">
             {(t("path.cards", { returnObjects: true }) as any[]).map((c, i) => (
-              <Reveal key={i} delay={i * 0.04} className="min-w-[78%] sm:min-w-[45%] lg:min-w-0 snap-start">
-                <div className="group h-full rounded-2xl border border-border bg-card shadow-card hover:shadow-luxe hover:border-gold/60 transition-all overflow-hidden">
-                  <div className="aspect-[4/3] overflow-hidden">
-                    <img
-                      src={pathImages[i]}
-                      alt={c.t}
-                      loading="lazy"
-                      className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                  </div>
-                  <div className="p-5">
-                    <h3 className="font-display text-lg font-semibold leading-snug">{c.t}</h3>
-                    <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{c.d}</p>
+              <Reveal key={i} delay={i * 0.04} className="min-w-[78%] sm:min-w-[45%] snap-start shrink-0">
+                <div className="group relative rounded-2xl border border-border shadow-card hover:shadow-luxe hover:border-gold/60 transition-all overflow-hidden aspect-[4/3]">
+                  <img src={pathImages[i]} alt={c.t} loading="lazy" className="absolute inset-0 h-full w-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <div className="absolute inset-x-0 bottom-0 translate-y-full group-hover:translate-y-0 transition-transform duration-300 bg-gradient-to-t from-black/85 via-black/60 to-transparent pt-10 pb-5 px-5">
+                    <h3 className="font-display text-base font-semibold text-[var(--ivory)] leading-snug">{c.t}</h3>
+                    <p className="mt-1.5 text-xs text-[var(--ivory)]/80 leading-relaxed">{c.d}</p>
                   </div>
                 </div>
               </Reveal>
             ))}
+          </div>
+          {/* Desktop: row 1 = 4 cards, row 2 = 3 cards centered */}
+          <div className="hidden lg:block mt-12">
+            <div className="grid grid-cols-4 gap-6">
+              {(t("path.cards", { returnObjects: true }) as any[]).slice(0, 4).map((c, i) => (
+                <Reveal key={i} delay={i * 0.04}>
+                  <div className="group relative rounded-2xl border border-border shadow-card hover:shadow-luxe hover:border-gold/60 transition-all overflow-hidden aspect-[4/3]">
+                    <img src={pathImages[i]} alt={c.t} loading="lazy" className="absolute inset-0 h-full w-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    <div className="absolute inset-x-0 bottom-0 translate-y-full group-hover:translate-y-0 transition-transform duration-300 bg-gradient-to-t from-black/85 via-black/60 to-transparent pt-10 pb-5 px-5">
+                      <h3 className="font-display text-lg font-semibold text-[var(--ivory)] leading-snug">{c.t}</h3>
+                      <p className="mt-1.5 text-sm text-[var(--ivory)]/80 leading-relaxed">{c.d}</p>
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+            <div className="mt-6 flex justify-center gap-6">
+              {(t("path.cards", { returnObjects: true }) as any[]).slice(4).map((c, i) => (
+                <Reveal key={i + 4} delay={(i + 4) * 0.04} className="w-[calc(25%-18px)]">
+                  <div className="group relative rounded-2xl border border-border shadow-card hover:shadow-luxe hover:border-gold/60 transition-all overflow-hidden aspect-[4/3]">
+                    <img src={pathImages[i + 4]} alt={c.t} loading="lazy" className="absolute inset-0 h-full w-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    <div className="absolute inset-x-0 bottom-0 translate-y-full group-hover:translate-y-0 transition-transform duration-300 bg-gradient-to-t from-black/85 via-black/60 to-transparent pt-10 pb-5 px-5">
+                      <h3 className="font-display text-lg font-semibold text-[var(--ivory)] leading-snug">{c.t}</h3>
+                      <p className="mt-1.5 text-sm text-[var(--ivory)]/80 leading-relaxed">{c.d}</p>
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
           </div>
           <Reveal className="mt-10 text-center">
             <Link to="/contact" className="inline-flex items-center gap-2 rounded-full gradient-emerald px-6 py-3 text-sm font-semibold text-[var(--ivory)] shadow-luxe hover:opacity-95">
