@@ -8,6 +8,7 @@ import {
   Target, Coins, Crown, Key, Calendar, Building, CreditCard,
   ArrowRight, ChevronDown, MessageCircle, Phone, Check,
   Flame, HardHat, MapPinOff, TrendingDown, Lock, ShieldAlert,
+  Eye, Users, Gem, BedDouble, Bath, Square,
 } from "lucide-react";
 import { useState } from "react";
 import { Header } from "../components/Header";
@@ -16,6 +17,7 @@ import { MobileBottomNav } from "../components/MobileBottomNav";
 import { Reveal } from "../components/Reveal";
 import { LeadForm } from "../components/LeadForm";
 import heroImage from "../assets/hero-image.jpg";
+import heroImageMobile from "../assets/hero-image-mobile.png";
 import pathInvestment from "../assets/Investment-Growth.jpg";
 import pathRental from "../assets/Rental-Income.png";
 import pathLuxury from "../assets/Luxury-Living.jpg";
@@ -61,6 +63,7 @@ function HomePage() {
 
   const riskIcons = [HardHat, MapPinOff, Building2, TrendingDown, CreditCard, Lock];
   const pathIcons = [TrendingUp, Coins, Crown, Key, Calendar, Building, CreditCard];
+  const luxuryIcons = [MapPin, Eye, Award, Users, TrendingUp, Wallet, Compass];
   const pathImages = [pathInvestment, pathRental, pathLuxury, pathReady, pathOffplan, pathCommercial, pathLoan];
   const typeImgs: Record<string, string> = { offplan: typeOffplan, ready: typeReady, luxury: typeLuxury, commercial: typeCommercial };
   const trustIcons = [ShieldCheck, Award, Building2, Landmark, Languages];
@@ -71,12 +74,19 @@ function HomePage() {
 
       {/* HERO */}
       <section className="relative min-h-[85vh] lg:min-h-[90vh] pt-24 lg:pt-28 overflow-hidden flex flex-col justify-between">
-        {/* Cinematic background */}
+        {/* Cinematic background — mobile */}
+        <img
+          src={heroImageMobile}
+          alt=""
+          aria-hidden="true"
+          className="lg:hidden absolute inset-0 h-full w-full object-cover object-right"
+        />
+        {/* Cinematic background — desktop */}
         <img
           src={heroImage}
           alt=""
           aria-hidden="true"
-          className="absolute inset-0 h-full w-full object-cover object-center"
+          className="hidden lg:block absolute inset-0 h-full w-full object-cover object-center"
         />
         {/* Dark base overlay */}
         <div className="absolute inset-0 bg-[var(--emerald)]/15" />
@@ -93,7 +103,7 @@ function HomePage() {
         {/* Content */}
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-24 flex-1 flex items-center w-full">
           <motion.div
-            className={`max-w-xl lg:max-w-2xl ${isRtl ? "text-right ms-auto" : ""}`}
+            className={`w-[58%] sm:w-[55%] lg:w-auto lg:max-w-2xl ${isRtl ? "text-right ms-auto" : ""}`}
             initial={reduce ? false : { opacity: 0, x: isRtl ? 30 : -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
@@ -358,31 +368,91 @@ function HomePage() {
       </section>
 
       {/* LUXURY */}
-      <section className="py-20 lg:py-28 bg-secondary/40">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <Reveal className="text-center max-w-3xl mx-auto">
-            <SectionEyebrow>{t("luxury.eyebrow")}</SectionEyebrow>
-            <h2 className="mt-4 font-display text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.1]">{t("luxury.title")}</h2>
-            <p className="mt-4 text-muted-foreground">{t("luxury.sub")}</p>
-            <p className="mt-3 text-sm text-foreground/70">{t("luxury.body")}</p>
-          </Reveal>
-          <Reveal className="mt-12">
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {(t("luxury.criteria", { returnObjects: true }) as string[]).map((c, i) => (
-                <div key={i} className="flex items-start gap-3 rounded-xl bg-card border border-border p-4 hover:border-gold/60 hover:shadow-card transition">
-                  <div className="grid h-8 w-8 place-items-center rounded-md bg-emerald/10 text-emerald shrink-0 text-xs font-bold">{i + 1}</div>
-                  <p className="text-sm leading-snug text-foreground/85">{c}</p>
+      <section className="py-20 lg:py-28 bg-secondary/40 overflow-hidden">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+          {/* Top: text left + property card right */}
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
+
+            {/* Left: eyebrow + heading + text */}
+            <Reveal>
+              <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] font-semibold text-[var(--gold)]">
+                <Gem className="h-3.5 w-3.5" /> {t("luxury.eyebrow")}
+              </div>
+              <h2 className="mt-4 font-display text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.1]">
+                {t("luxury.title")}
+              </h2>
+              <div className="mt-5 h-px w-12 bg-[var(--gold)]" />
+              <p className="mt-5 text-muted-foreground">{t("luxury.sub")}</p>
+              <p className="mt-3 text-sm text-foreground/70">{t("luxury.body")}</p>
+            </Reveal>
+
+            {/* Right: property card over skyline */}
+            <Reveal delay={0.15} className="mt-4 lg:mt-0 relative">
+              <div className="absolute -inset-4 -top-10 -right-10 rounded-3xl overflow-hidden pointer-events-none">
+                <img src={skyline} alt="" aria-hidden className="h-full w-full object-cover opacity-20" />
+              </div>
+              <div className="relative rounded-2xl bg-card border border-border shadow-luxe overflow-hidden max-w-sm lg:ml-auto">
+                <div className="relative">
+                  <img src={typeLuxury} alt="Luxury property" className="w-full h-52 object-cover" />
+                  <div className="absolute top-3 right-3 grid h-9 w-9 place-items-center rounded-full bg-white/90 shadow text-[var(--gold)]">
+                    <Gem className="h-4 w-4" />
+                  </div>
                 </div>
-              ))}
+                <div className="p-5">
+                  <h3 className="font-display text-lg font-semibold">Premium Waterfront Residence</h3>
+                  <p className="mt-1 text-[10px] uppercase tracking-[0.2em] font-semibold text-[var(--gold)]">Dubai Harbour</p>
+                  <div className="mt-4 flex divide-x divide-border border-t border-border pt-4">
+                    {[{ Icon: BedDouble, n: "4", l: "Bedrooms" }, { Icon: Bath, n: "5", l: "Bathrooms" }, { Icon: Square, n: "4,350", l: "Sq Ft" }].map(({ Icon, n, l }, i) => (
+                      <div key={i} className="flex-1 flex items-center gap-2 px-3 first:pl-0 last:pr-0">
+                        <Icon className="h-4 w-4 text-muted-foreground shrink-0" />
+                        <div>
+                          <div className="text-sm font-semibold">{n}</div>
+                          <div className="text-[10px] uppercase tracking-wide text-muted-foreground">{l}</div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+
+          {/* Criteria: 7 numbered items */}
+          <Reveal className="mt-16">
+            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-6">
+              {(t("luxury.criteria", { returnObjects: true }) as string[]).map((c, i) => {
+                const Icon = luxuryIcons[i];
+                return (
+                  <div key={i} className="relative text-center">
+                    {i < 6 && (
+                      <div className="hidden lg:block absolute top-5 left-[55%] right-[-45%] border-t border-dashed border-[var(--gold)]/40" />
+                    )}
+                    <div className="relative mx-auto h-10 w-10 rounded-full border border-[var(--gold)]/50 bg-card flex items-center justify-center text-xs font-semibold text-[var(--gold)] z-10">
+                      {String(i + 1).padStart(2, "0")}
+                    </div>
+                    <Icon className="mx-auto mt-3 h-5 w-5 text-[var(--gold)]" />
+                    <p className="mt-2 text-xs text-foreground/80 leading-snug">{c}</p>
+                  </div>
+                );
+              })}
             </div>
           </Reveal>
-          <Reveal className="mt-10 text-center">
-            <p className="italic text-foreground/80 max-w-xl mx-auto">{t("luxury.close")}</p>
-            <Link to="/contact" className="mt-5 inline-flex items-center gap-2 rounded-full bg-emerald gradient-emerald px-6 py-3 text-sm font-semibold text-[var(--ivory)] shadow-luxe">
-              {t("luxury.cta")}
-            </Link>
-            <p className="mt-3 text-xs text-muted-foreground">{t("luxury.micro")}</p>
+
+          {/* Quote banner */}
+          <Reveal className="mt-12">
+            <div className="relative rounded-2xl border border-[var(--gold)]/30 bg-[var(--gold)]/5 p-6 lg:p-8 flex items-center gap-5 overflow-hidden">
+              <ShieldCheck className="h-8 w-8 text-[var(--gold)] shrink-0" />
+              <div className="h-10 w-px bg-[var(--gold)]/30 shrink-0" />
+              <p className="font-display text-base lg:text-lg text-foreground/90 italic leading-relaxed">
+                {t("luxury.close")}
+              </p>
+              <div className="absolute inset-y-0 right-0 w-40 lg:w-56 pointer-events-none overflow-hidden rounded-r-2xl">
+                <img src={skyline} alt="" aria-hidden className="h-full w-full object-cover opacity-10" />
+              </div>
+            </div>
           </Reveal>
+
         </div>
       </section>
 
