@@ -1,0 +1,236 @@
+{
+  "brand": { "name": "Farhad Lotfi", "tag": "Dubai Property Advisor" },
+  "nav": { "home": "Home", "about": "About Farhad", "consult": "Consultation", "book": "Book Consultation", "whatsapp": "WhatsApp" },
+  "hero": {
+    "eyebrow": "Senior Dubai Real Estate Consultant",
+    "title1": "Make a Smarter Dubai Property Decision",
+    "title2": "Before You Buy",
+    "sub": "Dubai has many properties. The real challenge is knowing which one fits your goal, budget, timing, and risk level. Farhad Lotfi helps Persian-speaking investors and buyers evaluate Dubai property across off-plan, ready, secondary, luxury, commercial, and financing paths — before they commit capital.",
+    "cta1": "Book a Dubai Property Consultation",
+    "cta2": "Send Your Investment Requirement",
+    "micro": "For serious buyers considering Dubai property for investment, living, rental income, or long-term planning.",
+    "trust": {
+      "t1": "Verified Public Profile",
+      "t2": "Senior Consultant",
+      "t3": "Off-Plan · Ready · Luxury · Commercial",
+      "t4": "Bank Loan Guidance",
+      "t5": "Persian · English Communication"
+    }
+  },
+  "risk": {
+    "eyebrow": "The Hidden Risk",
+    "title": "The Biggest Risk Is Not Missing a Property. It Is Choosing the Wrong One.",
+    "sub": "In Dubai, the number of options is not the problem. The problem is knowing which option is suitable for your goal and buyer profile.",
+    "intro": "Most buyers do not suffer from a lack of options in Dubai. They suffer from too many options, unclear advice, and pressure to decide quickly. A property can look attractive and still be wrong for your goal.",
+    "cards": [
+      { "t": "Wrong Developer", "d": "Delivery history or project fit not reviewed." },
+      { "t": "Wrong Area", "d": "Weak match with rental or resale strategy." },
+      { "t": "Wrong Property Type", "d": "Off-plan vs ready mismatch with your goal." },
+      { "t": "Unrealistic ROI", "d": "Demand, service charges, and exit not checked." },
+      { "t": "Poor Payment Structure", "d": "Cash-flow pressure ignored." },
+      { "t": "No Exit Plan", "d": "Resale or rental logic unclear." }
+    ],
+    "cta": "Check Which Path Fits You",
+    "micro": "A good property decision starts with filtering, not browsing."
+  },
+  "path": {
+    "eyebrow": "Choose by Goal, Not by Hype",
+    "title": "What Is Your Dubai Property Path?",
+    "sub": "Different buyers need different strategies. The right property depends on whether you want growth, income, living, speed, financing, or commercial exposure.",
+    "cards": [
+      { "t": "Investment Growth", "d": "For buyers focused on capital appreciation and resale potential." },
+      { "t": "Rental Income", "d": "For buyers who want income-generating property with real demand logic." },
+      { "t": "Luxury Living", "d": "For buyers seeking premium lifestyle, location, privacy, and long-term value." },
+      { "t": "Ready-to-Move", "d": "For buyers who want faster use, rental activation, or immediate possession." },
+      { "t": "Off-Plan Entry", "d": "For buyers who prefer staged payments and future delivery opportunities." },
+      { "t": "Commercial Property", "d": "For buyers considering office, retail, or income-focused commercial assets." },
+      { "t": "Bank Loan Support", "d": "For buyers who need to understand financing before choosing." }
+    ],
+    "cta": "Find My Best Property Path",
+    "micro": "Share your goal, budget, and timeline to receive a more relevant direction."
+  },
+  "method": {
+    "eyebrow": "Advisory Before Recommendation",
+    "title": "A Clear Method for Choosing the Right Dubai Property",
+    "sub": "Farhad's approach starts with understanding your goal before filtering the market and recommending suitable options.",
+    "intro": "Farhad does not start with random listings. The process starts with understanding your buying logic.",
+    "steps": [
+      { "t": "Understand", "d": "Your goal, budget, timeline, risk comfort, preferred use, and financing situation." },
+      { "t": "Filter", "d": "Developer, area, property type, payment structure, delivery status, and market fit." },
+      { "t": "Compare", "d": "Shortlisted options are reviewed for practical pros, cons, risks, and suitability." },
+      { "t": "Guide", "d": "Direction for viewing, negotiation, financing, purchase path, and next steps." }
+    ],
+    "close": "The goal is not to show more properties. The goal is to help you choose with more clarity.",
+    "cta": "Start With a Property Strategy Call"
+  },
+  "types": {
+    "eyebrow": "Property Type Clarity",
+    "title": "The Right Property Type Depends on Your Goal",
+    "sub": "Off-plan, ready, luxury, and commercial properties can all be good decisions — but not for the same buyer.",
+    "cols": ["Property Path", "Best For", "Main Advantage", "Key Risk", "Advisory Need"],
+    "rows": [
+      { "name": "Off-Plan Property", "img": "offplan", "best": "Staged payments and future growth potential", "adv": "Flexible payment plans and early access", "risk": "Developer / project / delivery risk", "need": "High" },
+      { "name": "Ready / Secondary", "img": "ready", "best": "Faster use, rental activation, current-market comparison", "adv": "Immediate use and clearer market value", "risk": "Price may be higher; stock varies", "need": "Medium" },
+      { "name": "Luxury Property", "img": "luxury", "best": "Lifestyle, prestige, scarcity, premium communities", "adv": "Long-term value when asset quality is strong", "risk": "Overpaying for appearance without investment logic", "need": "High" },
+      { "name": "Commercial Property", "img": "commercial", "best": "Income-focused assets, business use, commercial exposure", "adv": "Yield and business positioning potential", "risk": "Higher complexity and risk review needed", "need": "High" }
+    ],
+    "close": "The question is not \"Which category is best?\" The better question is: \"Which category fits my budget, goal, and timeline?\"",
+    "cta": "Ask Which Option Fits Your Budget"
+  },
+  "area": {
+    "eyebrow": "Market Filtering",
+    "title": "Developer and Area Selection Can Change the Outcome of Your Investment",
+    "sub": "A good Dubai property decision depends on more than the unit itself. Developer strength, location logic, demand, delivery status, and buyer profile all matter.",
+    "body": "In Dubai, the property itself is only one part of the decision. The developer, area, project positioning, delivery status, payment structure, rental demand, and future resale profile all affect whether a purchase makes sense.",
+    "factors": [
+      "Developer reputation and project suitability",
+      "Area demand and buyer profile",
+      "Ready vs future supply",
+      "Rental and resale considerations",
+      "Payment structure and timing",
+      "Fit between property type and investment goal"
+    ],
+    "proof": "Farhad's public content references major Dubai developers such as Emaar, Meraas, Ellington, Damac, Nakheel, Danube, Tiger, Omniyat, and IMAN. These are not presented as official partnerships.",
+    "close": "Popular does not always mean suitable. The right shortlist should be built around your objective.",
+    "cta": "Request a Developer-Based Shortlist"
+  },
+  "luxury": {
+    "eyebrow": "Luxury Needs Logic",
+    "title": "Luxury Property Should Be Beautiful — and Strategically Selected",
+    "sub": "In Dubai, a premium property should be evaluated through location, scarcity, demand, layout, rental profile, resale potential, and long-term fit.",
+    "body": "Luxury real estate in Dubai can offer lifestyle, privacy, prestige, and long-term value. But not every luxury-looking property is a strong decision.",
+    "criteria": [
+      "Location strength and long-term demand",
+      "Uniqueness of view, layout, size, or community",
+      "Developer and building quality",
+      "Rental appeal and target tenant profile",
+      "Resale potential and buyer demand",
+      "Service charges and holding costs",
+      "Fit with your lifestyle or investment plan"
+    ],
+    "close": "The goal is not only to buy something impressive. The goal is to buy something that still makes sense after the first impression.",
+    "cta": "Discuss Luxury Property Options",
+    "micro": "For buyers considering villas, mansions, penthouses, branded residences, or premium apartments."
+  },
+  "fin": {
+    "eyebrow": "Buying Path Clarity",
+    "title": "Understand the Buying and Financing Path Before You Commit",
+    "sub": "Payment structure, mortgage possibility, buyer status, and transfer process all affect which property is suitable.",
+    "body": "Before choosing a property, it is important to understand how the buying path works for your situation.",
+    "factors": [
+      "Available budget",
+      "Cash purchase or bank loan possibility",
+      "Resident or non-resident status",
+      "Payment plan structure",
+      "Booking and documentation requirements",
+      "Transfer, handover, rental, or resale planning"
+    ],
+    "note": "Financing and mortgage options depend on buyer profile, bank criteria, and property type. No loan approval is promised.",
+    "cta": "Check My Buying Options"
+  },
+  "proof": {
+    "eyebrow": "Proof of Advisory Thinking",
+    "title": "Better Property Decisions Come From Better Questions",
+    "sub": "The right advisor does not only show what is available. He helps you understand what is suitable, what is risky, and what should be compared before action.",
+    "questions": [
+      "Does this property match the buyer's real goal?",
+      "Is the area suitable for the expected use?",
+      "Is the developer or building a good fit?",
+      "Does the payment structure create pressure or flexibility?",
+      "Is the expected rental or resale logic realistic?",
+      "What are the risks compared with other available options?"
+    ],
+    "scenarioTitle": "Representative advisory scenario",
+    "scenario": "A buyer with a fixed budget may be attracted to a luxury apartment, but after reviewing rental demand, payment timing, and exit potential, a different ready or off-plan option may be more suitable for their goal.",
+    "close": "The point is not to push one category. The point is to match the decision to the buyer.",
+    "cta": "Get a Similar Property Strategy",
+    "micro": "Examples may be adapted or anonymized to protect client privacy."
+  },
+  "form": {
+    "eyebrow": "Start With Your Requirement",
+    "title": "Share Your Dubai Property Goal",
+    "sub": "Send a few key details so Farhad can understand your situation before recommending a direction.",
+    "fields": {
+      "name": "Full name",
+      "whatsapp": "WhatsApp number",
+      "location": "Current location",
+      "goal": "Buying goal",
+      "goalOpts": ["Investment", "Living", "Rental Income", "Luxury", "Commercial", "Financing", "Not sure"],
+      "budget": "Budget range",
+      "budgetOpts": ["Under 1M AED", "1M–3M AED", "3M–7M AED", "7M–15M AED", "15M+ AED"],
+      "timeline": "Timeline",
+      "timelineOpts": ["Immediately", "1–3 months", "3–6 months", "6+ months"],
+      "interest": "Property interest",
+      "interestOpts": ["Off-plan", "Ready", "Secondary", "Luxury", "Commercial", "Not sure"],
+      "finance": "Financing need",
+      "financeOpts": ["Cash", "Need bank loan guidance", "Not sure"],
+      "language": "Preferred language",
+      "languageOpts": ["English", "Persian", "Arabic"],
+      "message": "Message / notes",
+      "messagePh": "Tell us a bit more about your goal..."
+    },
+    "submit": "Send My Requirement",
+    "micro": "Your information is used only to understand your property requirement and follow up with relevant guidance.",
+    "success": "Thank you. Your Dubai property requirement has been received. Farhad's team will review your details and follow up with relevant guidance."
+  },
+  "faq": {
+    "eyebrow": "Before You Contact",
+    "title": "Common Questions Before Buying Property in Dubai",
+    "sub": "Clear answers to the questions serious buyers usually ask before starting a consultation.",
+    "items": [
+      { "q": "Can foreigners buy property in Dubai?", "a": "Yes, foreign buyers can purchase property in designated freehold areas in Dubai. The right option depends on your goal, budget, and buyer profile." },
+      { "q": "Is off-plan better than ready property?", "a": "Not always. Off-plan may suit buyers who want staged payments and future growth. Ready property may suit buyers who want faster use, rental income, or clearer current-market comparison." },
+      { "q": "What budget do I need to start?", "a": "It depends on the property type, area, payment plan, and whether you are buying cash or with financing." },
+      { "q": "Can I get a bank loan in Dubai?", "a": "Possibly, depending on your residency status, income profile, documents, bank criteria, and property type." },
+      { "q": "Can buying property support residency?", "a": "Property purchase may support residency options depending on property value and current UAE rules. This should be checked carefully before buying." },
+      { "q": "Which developer should I choose?", "a": "The right developer depends on your goal, timeline, budget, payment preference, and risk comfort." },
+      { "q": "Does Farhad only recommend specific projects?", "a": "The advisory approach starts with your requirement first, then filters suitable options based on your profile." },
+      { "q": "How does the consultation work?", "a": "You share your goal, budget, timeline, and property interest. Farhad reviews your situation and helps clarify the most suitable direction." }
+    ],
+    "cta": "Still Unsure? Ask Farhad Directly",
+    "micro": "Final recommendations depend on your buyer profile and current market availability."
+  },
+  "final": {
+    "eyebrow": "Ready to Clarify Your Direction?",
+    "title": "Start Your Dubai Property Decision With a Clear Requirement",
+    "sub": "Share your goal, budget, and timeline so Farhad can help you understand which property path may fit your situation.",
+    "body": "If you are considering property in Dubai, do not start with random listings. Start with your goal, budget, timeline, and buying reason. Then choose the property path that fits your situation.",
+    "recap": "Farhad Lotfi helps serious buyers evaluate Dubai property options with more clarity across investment, living, luxury, off-plan, ready, commercial, and financing paths.",
+    "cta1": "Send My Requirement",
+    "cta2": "Book a Consultation",
+    "micro": "For serious buyers considering Dubai property."
+  },
+  "footer": {
+    "tag": "Persian-speaking Dubai Property Decision Advisor",
+    "rights": "All Rights Reserved.",
+    "disclaimer": "Property, financing, and residency guidance depends on buyer profile, property type, and current rules. No guaranteed ROI, mortgage approval, or residency outcome is promised.",
+    "contact": "WhatsApp / Call",
+    "social": "Follow"
+  },
+  "about": {
+    "title": "Farhad Lotfi — Senior Dubai Real Estate Consultant",
+    "sub": "Trusted Persian-speaking property decision advisor for serious Dubai buyers and investors.",
+    "positionT": "Not Just Showing Properties — Helping You Decide",
+    "positionB": "Farhad's role is not to push listings. It is to help serious buyers filter the Dubai market by goal, budget, and risk profile, then guide them toward a property decision that actually fits their situation.",
+    "trustT": "Public Trust Signals",
+    "trust": ["Verified public profile", "Dubai-focused advisory", "Persian and English communication", "Active YouTube and Instagram presence"],
+    "philT": "Advisory Philosophy: Diagnosis Before Recommendation",
+    "philB": "A good recommendation depends on a clear diagnosis of the buyer's situation. Goal, timeline, budget, risk comfort, and use intent come first — the property comes after.",
+    "cta": "Book a Dubai Property Consultation"
+  },
+  "contact": {
+    "title": "Start With Your Dubai Property Requirement",
+    "sub": "Share a few key details and Farhad will follow up with relevant guidance.",
+    "directT": "Direct Contact",
+    "wa": "WhatsApp",
+    "phone": "Call",
+    "ig": "Instagram",
+    "yt": "YouTube",
+    "nextT": "What Happens Next",
+    "next": [
+      "Your requirement is reviewed in detail",
+      "Farhad clarifies the most suitable direction",
+      "A next step is suggested — call, shortlist, or visit"
+    ]
+  }
+}
