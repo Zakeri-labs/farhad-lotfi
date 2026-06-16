@@ -32,7 +32,7 @@ function ContactPage() {
       <Header />
       <section className="pt-28 pb-12 lg:pt-36 bg-secondary/40">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-center">
-          <div className="text-[11px] uppercase tracking-[0.18em] font-semibold text-gold">{t("form.eyebrow")}</div>
+          <div className="text-[11px] uppercase tracking-[0.18em] font-semibold text-emerald">{t("form.eyebrow")}</div>
           <h1 className="mt-3 font-display text-4xl lg:text-5xl font-semibold leading-tight">{t("contact.title")}</h1>
           <p className="mt-4 text-muted-foreground">{t("contact.sub")}</p>
         </div>
@@ -65,7 +65,7 @@ function ContactPage() {
               <h2 className="font-display text-xl font-semibold">{t("contact.nextT")}</h2>
               <ul className="mt-4 space-y-2.5">
                 {(t("contact.next", { returnObjects: true }) as string[]).map((s, i) => (
-                  <li key={i} className="flex items-start gap-2.5 text-sm text-foreground/85"><Check className="h-4 w-4 mt-1 text-gold shrink-0" /> {s}</li>
+                  <li key={i} className="flex items-start gap-2.5 text-sm text-foreground/85"><Check className="h-4 w-4 mt-1 text-emerald shrink-0" /> {s}</li>
                 ))}
               </ul>
             </div>

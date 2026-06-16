@@ -40,8 +40,8 @@ export const Route = createFileRoute("/")({
 
 function SectionEyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] font-semibold text-gold">
-      <span className="h-px w-6 bg-gold" /> {children}
+    <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] font-semibold text-emerald">
+      <span className="h-px w-6 bg-emerald" /> {children}
     </div>
   );
 }
@@ -61,9 +61,8 @@ function HomePage() {
       <Header overlay />
 
       {/* HERO */}
-      <section className="relative pt-24 lg:pt-28 overflow-hidden">
-        <div className="absolute inset-0 -z-10 gradient-emerald" />
-        <div className="absolute inset-0 -z-10 opacity-20 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.4),transparent_60%)]" />
+      <section className="relative pt-24 lg:pt-28 overflow-hidden gradient-emerald">
+        <div className="absolute inset-0 opacity-20 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.4),transparent_60%)]" />
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10 pb-16 lg:pt-16 lg:pb-24 grid lg:grid-cols-12 gap-10 items-center">
           <motion.div
             className={`lg:col-span-7 ${isRtl ? "lg:order-2 text-right" : ""}`}
@@ -139,7 +138,7 @@ function HomePage() {
               return (
                 <Reveal key={i} delay={i * 0.05}>
                   <div className="group h-full rounded-2xl border border-border bg-card p-6 shadow-card hover:shadow-luxe hover:-translate-y-1 transition-all">
-                    <div className="grid h-11 w-11 place-items-center rounded-lg bg-[var(--emerald)]/10 text-emerald group-hover:bg-emerald group-hover:text-[var(--ivory)] transition">
+                    <div className="grid h-11 w-11 place-items-center rounded-lg bg-emerald/10 text-emerald group-hover:bg-emerald group-hover:text-[var(--ivory)] transition">
                       <Icon className="h-5 w-5" />
                     </div>
                     <h3 className="mt-4 font-display text-xl font-semibold">{c.t}</h3>
@@ -304,7 +303,7 @@ function HomePage() {
             <ul className="mt-6 space-y-2.5">
               {(t("area.factors", { returnObjects: true }) as string[]).map((f) => (
                 <li key={f} className="flex items-start gap-2.5 text-sm">
-                  <Check className="h-4 w-4 mt-1 shrink-0 text-gold" /><span>{f}</span>
+                  <Check className="h-4 w-4 mt-1 shrink-0 text-emerald" /><span>{f}</span>
                 </li>
               ))}
             </ul>
@@ -336,7 +335,7 @@ function HomePage() {
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {(t("luxury.criteria", { returnObjects: true }) as string[]).map((c, i) => (
                 <div key={i} className="flex items-start gap-3 rounded-xl bg-card border border-border p-4 hover:border-gold/60 hover:shadow-card transition">
-                  <div className="grid h-8 w-8 place-items-center rounded-md bg-gold/15 text-gold shrink-0 text-xs font-bold">{i + 1}</div>
+                  <div className="grid h-8 w-8 place-items-center rounded-md bg-emerald/10 text-emerald shrink-0 text-xs font-bold">{i + 1}</div>
                   <p className="text-sm leading-snug text-foreground/85">{c}</p>
                 </div>
               ))}
@@ -369,8 +368,8 @@ function HomePage() {
               </div>
             ))}
           </Reveal>
-          <Reveal className="mt-8 rounded-xl border border-gold/40 bg-gold/10 p-5">
-            <p className="text-sm text-foreground/80 leading-relaxed"><Target className="inline h-4 w-4 text-gold me-2" />{t("fin.note")}</p>
+          <Reveal className="mt-8 rounded-xl border border-emerald/30 bg-emerald/5 p-5">
+            <p className="text-sm text-foreground/80 leading-relaxed"><Target className="inline h-4 w-4 text-emerald me-2" />{t("fin.note")}</p>
           </Reveal>
           <Reveal className="mt-8 text-center">
             <Link to="/contact" className="inline-flex items-center gap-2 rounded-full gradient-emerald px-6 py-3 text-sm font-semibold text-[var(--ivory)] shadow-luxe">
@@ -393,7 +392,7 @@ function HomePage() {
               {(t("proof.questions", { returnObjects: true }) as string[]).map((q, i) => (
                 <Reveal key={i} delay={i * 0.04}>
                   <div className="h-full rounded-xl border border-border bg-card p-4 shadow-card hover:border-emerald/60 transition">
-                    <div className="text-xs font-bold text-gold">Q{i + 1}</div>
+                    <div className="text-xs font-bold text-emerald">Q{i + 1}</div>
                     <p className="mt-1 text-sm text-foreground/85 leading-snug">{q}</p>
                   </div>
                 </Reveal>

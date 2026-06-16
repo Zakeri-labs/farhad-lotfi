@@ -28,7 +28,7 @@ function AboutPage() {
       <section className="pt-28 pb-16 lg:pt-36 lg:pb-24 bg-secondary/40">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 grid gap-10 lg:grid-cols-5 items-center">
           <Reveal className="lg:col-span-3">
-            <div className="text-[11px] uppercase tracking-[0.18em] font-semibold text-gold">{t("brand.tag")}</div>
+            <div className="text-[11px] uppercase tracking-[0.18em] font-semibold text-emerald">{t("brand.tag")}</div>
             <h1 className="mt-3 font-display text-4xl lg:text-5xl font-semibold leading-tight">{t("about.title")}</h1>
             <p className="mt-4 text-muted-foreground">{t("about.sub")}</p>
           </Reveal>
@@ -48,7 +48,7 @@ function AboutPage() {
             <ul className="mt-4 grid sm:grid-cols-2 gap-2.5">
               {(t("about.trust", { returnObjects: true }) as string[]).map((p, i) => (
                 <li key={i} className="flex items-start gap-2.5 text-sm">
-                  <Check className="h-4 w-4 mt-1 text-gold shrink-0" />{p}
+                  <Check className="h-4 w-4 mt-1 text-emerald shrink-0" />{p}
                 </li>
               ))}
             </ul>

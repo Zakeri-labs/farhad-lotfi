@@ -52,8 +52,8 @@ export function Header({ overlay = false }: { overlay?: boolean }) {
             <Link
               key={l.to}
               to={l.to}
-              className={`text-sm font-medium transition hover:text-gold ${transparent ? "text-[var(--ivory)]/95" : "text-foreground/85"}`}
-              activeProps={{ className: "text-gold" }}
+              className={`text-sm font-medium transition ${transparent ? "text-[var(--ivory)]/95 hover:text-gold" : "text-foreground/85 hover:text-emerald"}`}
+              activeProps={{ className: transparent ? "text-gold" : "text-emerald" }}
             >
               {l.label}
             </Link>
