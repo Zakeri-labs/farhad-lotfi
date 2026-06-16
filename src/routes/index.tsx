@@ -4,9 +4,10 @@ import { useTranslation } from "react-i18next";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   ShieldCheck, Award, Building2, Landmark, Languages,
-  AlertTriangle, MapPin, Home as HomeIcon, TrendingUp, Wallet, Compass,
+  MapPin, Home as HomeIcon, TrendingUp, Wallet, Compass,
   Target, Coins, Crown, Key, Calendar, Building, CreditCard,
   ArrowRight, ChevronDown, MessageCircle, Phone, Check,
+  Flame, HardHat, MapPinOff, TrendingDown, Lock, ShieldAlert,
 } from "lucide-react";
 import { useState } from "react";
 import { Header } from "../components/Header";
@@ -14,7 +15,7 @@ import { Footer } from "../components/Footer";
 import { MobileBottomNav } from "../components/MobileBottomNav";
 import { Reveal } from "../components/Reveal";
 import { LeadForm } from "../components/LeadForm";
-import heroPortrait from "../assets/hero-portrait.jpg";
+import heroImage from "../assets/hero-image.jpg";
 import skyline from "../assets/dubai-skyline.jpg";
 import typeOffplan from "../assets/type-offplan.jpg";
 import typeReady from "../assets/type-ready.jpg";
@@ -51,7 +52,7 @@ function HomePage() {
   const reduce = useReducedMotion();
   const isRtl = i18n.dir() === "rtl";
 
-  const riskIcons = [AlertTriangle, MapPin, HomeIcon, TrendingUp, Wallet, Compass];
+  const riskIcons = [HardHat, MapPinOff, Building2, TrendingDown, CreditCard, Lock];
   const pathIcons = [TrendingUp, Coins, Crown, Key, Calendar, Building, CreditCard];
   const typeImgs: Record<string, string> = { offplan: typeOffplan, ready: typeReady, luxury: typeLuxury, commercial: typeCommercial };
   const trustIcons = [ShieldCheck, Award, Building2, Landmark, Languages];
@@ -61,11 +62,30 @@ function HomePage() {
       <Header overlay />
 
       {/* HERO */}
-      <section className="relative pt-24 lg:pt-28 overflow-hidden gradient-emerald">
-        <div className="absolute inset-0 opacity-20 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.4),transparent_60%)]" />
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10 pb-16 lg:pt-16 lg:pb-24 grid lg:grid-cols-12 gap-10 items-center">
+      <section className="relative min-h-[85vh] lg:min-h-[90vh] pt-24 lg:pt-28 overflow-hidden flex flex-col justify-between">
+        {/* Cinematic background */}
+        <img
+          src={heroImage}
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full object-cover object-center"
+        />
+        {/* Dark base overlay */}
+        <div className="absolute inset-0 bg-[var(--emerald)]/15" />
+        {/* Left gradient scrim */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background: isRtl
+              ? "linear-gradient(to left, rgba(8,28,22,0.92) 0%, rgba(8,28,22,0.60) 30%, rgba(8,28,22,0.55) 70%, rgba(8,28,22,0.50) 100%)"
+              : "linear-gradient(to right, rgba(8,28,22,0.92) 0%, rgba(8,28,22,0.60) 30%, rgba(8,28,22,0.20) 70%, rgba(8,28,22,0.05) 100%)",
+          }}
+        />
+
+        {/* Content */}
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-24 flex-1 flex items-center w-full">
           <motion.div
-            className={`lg:col-span-7 ${isRtl ? "lg:order-2 text-right" : ""}`}
+            className={`max-w-xl lg:max-w-2xl ${isRtl ? "text-right ms-auto" : ""}`}
             initial={reduce ? false : { opacity: 0, x: isRtl ? 30 : -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
@@ -77,7 +97,7 @@ function HomePage() {
               {t("hero.title1")}
               <span className="block text-[var(--gold)] italic">{t("hero.title2")}</span>
             </h1>
-            <p className="mt-5 max-w-2xl text-[15px] sm:text-base leading-relaxed text-[var(--ivory)]/80">
+            <p className="mt-5 text-[15px] sm:text-base leading-relaxed text-[var(--ivory)]/80">
               {t("hero.sub")}
             </p>
             <div className="mt-7 flex flex-col sm:flex-row gap-3">
@@ -88,30 +108,12 @@ function HomePage() {
                 {t("hero.cta2")}
               </a>
             </div>
-            <p className="mt-4 text-xs text-[var(--ivory)]/65 max-w-xl">{t("hero.micro")}</p>
-          </motion.div>
-
-          <motion.div
-            className={`lg:col-span-5 ${isRtl ? "lg:order-1" : ""}`}
-            initial={reduce ? false : { opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <div className="relative">
-              <div className="absolute -inset-3 rounded-3xl border border-[var(--gold)]/30" />
-              <img
-                src={heroPortrait}
-                alt="Farhad Lotfi, Senior Dubai Real Estate Consultant, with Dubai skyline"
-                width={1024}
-                height={1024}
-                className={`relative rounded-2xl shadow-luxe object-cover w-full aspect-[4/5] ${isRtl ? "scale-x-[-1]" : ""}`}
-              />
-            </div>
+            <p className="mt-4 text-xs text-[var(--ivory)]/65">{t("hero.micro")}</p>
           </motion.div>
         </div>
 
         {/* Trust bar */}
-        <div className="bg-[var(--ivory)]/5 backdrop-blur border-y border-[var(--ivory)]/10">
+        <div className="relative bg-[var(--ivory)]/5 backdrop-blur border-t border-[var(--ivory)]/10">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5">
             {trustIcons.map((Icon, i) => (
               <div key={i} className="flex items-center gap-2.5 text-[var(--ivory)]/90">
@@ -132,17 +134,15 @@ function HomePage() {
             <p className="mt-4 text-base text-muted-foreground">{t("risk.sub")}</p>
             <p className="mt-4 text-sm text-foreground/70 leading-relaxed">{t("risk.intro")}</p>
           </Reveal>
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
             {(t("risk.cards", { returnObjects: true }) as any[]).map((c, i) => {
               const Icon = riskIcons[i];
               return (
                 <Reveal key={i} delay={i * 0.05}>
-                  <div className="group h-full rounded-2xl border border-border bg-card p-6 shadow-card hover:shadow-luxe hover:-translate-y-1 transition-all">
-                    <div className="grid h-11 w-11 place-items-center rounded-lg bg-emerald/10 text-emerald group-hover:bg-emerald group-hover:text-[var(--ivory)] transition">
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <h3 className="mt-4 font-display text-xl font-semibold">{c.t}</h3>
-                    <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{c.d}</p>
+                  <div className="group h-full rounded-2xl border border-border bg-card p-5 shadow-card hover:shadow-luxe hover:-translate-y-1 transition-all">
+                    <Icon className="h-8 w-8 text-destructive" />
+                    <h3 className="mt-4 font-semibold text-sm text-foreground">{c.t}</h3>
+                    <p className="mt-1.5 text-xs text-muted-foreground leading-relaxed">{c.d}</p>
                   </div>
                 </Reveal>
               );
@@ -200,10 +200,10 @@ function HomePage() {
             <p className="mt-3 text-sm text-foreground/70">{t("method.intro")}</p>
           </Reveal>
           <div className="mt-14 relative">
-            <div className="hidden lg:block absolute top-7 left-[12%] right-[12%] h-px bg-gradient-to-r from-transparent via-gold to-transparent" />
+            <div className="hidden lg:block absolute top-7 left-[12%] right-[12%] h-px z-0" style={{ backgroundColor: '#dea645' }} />
             <div className="grid gap-8 lg:grid-cols-4">
               {(t("method.steps", { returnObjects: true }) as any[]).map((s, i) => (
-                <Reveal key={i} delay={i * 0.08} className="text-center">
+                <Reveal key={i} delay={i * 0.08} className="text-center relative z-10">
                   <div className="mx-auto grid h-14 w-14 place-items-center rounded-full gradient-emerald text-[var(--ivory)] font-display text-xl font-semibold shadow-luxe ring-4 ring-background">
                     {i + 1}
                   </div>

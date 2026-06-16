@@ -2,7 +2,9 @@
   "permissions": {
     "allow": [
       "mcp__Claude_Preview__preview_start",
-      "Bash(bun --version)"
+      "Bash(bun --version)",
+      "Bash(python3 -c \"import json,sys; d=json.load\\(sys.stdin\\); [print\\(f'{i}: {c}'\\) for i,c in enumerate\\(d['risk']['cards']\\)]\")",
+      "Bash(node -e \"const l = require\\('./node_modules/lucide-react'\\); console.log\\(['HardHat','MapPinOff','Building2','TrendingDown','CreditCard','Lock','Flame','ShieldAlert','Hammer'].filter\\(n => !!l[n]\\).join\\(', '\\)\\)\")"
     ]
   }
 }
