@@ -16,6 +16,13 @@ import { MobileBottomNav } from "../components/MobileBottomNav";
 import { Reveal } from "../components/Reveal";
 import { LeadForm } from "../components/LeadForm";
 import heroImage from "../assets/hero-image.jpg";
+import pathInvestment from "../assets/Investment-Growth.jpg";
+import pathRental from "../assets/Rental-Income.png";
+import pathLuxury from "../assets/Luxury-Living.jpg";
+import pathReady from "../assets/Ready-to-Move.png";
+import pathOffplan from "../assets/Off-Plan-Entry.jpg";
+import pathCommercial from "../assets/Commercial-Property.jpg";
+import pathLoan from "../assets/Bank-Loan-Support.jpg";
 import skyline from "../assets/dubai-skyline.jpg";
 import typeOffplan from "../assets/type-offplan.jpg";
 import typeReady from "../assets/type-ready.jpg";
@@ -54,6 +61,7 @@ function HomePage() {
 
   const riskIcons = [HardHat, MapPinOff, Building2, TrendingDown, CreditCard, Lock];
   const pathIcons = [TrendingUp, Coins, Crown, Key, Calendar, Building, CreditCard];
+  const pathImages = [pathInvestment, pathRental, pathLuxury, pathReady, pathOffplan, pathCommercial, pathLoan];
   const typeImgs: Record<string, string> = { offplan: typeOffplan, ready: typeReady, luxury: typeLuxury, commercial: typeCommercial };
   const trustIcons = [ShieldCheck, Award, Building2, Landmark, Languages];
 
@@ -165,21 +173,25 @@ function HomePage() {
             <h2 className="mt-4 font-display text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.1]">{t("path.title")}</h2>
             <p className="mt-4 text-base text-muted-foreground">{t("path.sub")}</p>
           </Reveal>
-          <div className="mt-12 lg:grid lg:grid-cols-4 lg:gap-5 flex gap-4 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 lg:overflow-visible lg:mx-0 lg:px-0 pb-2">
-            {(t("path.cards", { returnObjects: true }) as any[]).map((c, i) => {
-              const Icon = pathIcons[i];
-              return (
-                <Reveal key={i} delay={i * 0.04} className="min-w-[78%] sm:min-w-[45%] lg:min-w-0 snap-start">
-                  <div className="group h-full rounded-2xl border border-border bg-card p-6 shadow-card hover:shadow-luxe hover:border-gold/60 transition-all">
-                    <div className="grid h-12 w-12 place-items-center rounded-xl gradient-emerald text-[var(--ivory)] shadow-luxe">
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <h3 className="mt-4 font-display text-lg font-semibold leading-snug">{c.t}</h3>
+          <div className="mt-12 lg:grid lg:grid-cols-4 lg:gap-6 flex gap-4 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 lg:overflow-visible lg:mx-0 lg:px-0 pb-2">
+            {(t("path.cards", { returnObjects: true }) as any[]).map((c, i) => (
+              <Reveal key={i} delay={i * 0.04} className="min-w-[78%] sm:min-w-[45%] lg:min-w-0 snap-start">
+                <div className="group h-full rounded-2xl border border-border bg-card shadow-card hover:shadow-luxe hover:border-gold/60 transition-all overflow-hidden">
+                  <div className="aspect-[4/3] overflow-hidden">
+                    <img
+                      src={pathImages[i]}
+                      alt={c.t}
+                      loading="lazy"
+                      className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  </div>
+                  <div className="p-5">
+                    <h3 className="font-display text-lg font-semibold leading-snug">{c.t}</h3>
                     <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{c.d}</p>
                   </div>
-                </Reveal>
-              );
-            })}
+                </div>
+              </Reveal>
+            ))}
           </div>
           <Reveal className="mt-10 text-center">
             <Link to="/contact" className="inline-flex items-center gap-2 rounded-full gradient-emerald px-6 py-3 text-sm font-semibold text-[var(--ivory)] shadow-luxe hover:opacity-95">
