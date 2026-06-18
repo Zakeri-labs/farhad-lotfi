@@ -74,36 +74,36 @@ function HomePage() {
 
       {/* HERO */}
       <section className="relative min-h-[85vh] lg:min-h-[90vh] pt-24 lg:pt-28 overflow-hidden flex flex-col justify-between">
-        {/* Cinematic background — mobile */}
-        <img
-          src={heroImageMobile}
-          alt=""
-          aria-hidden="true"
-          className="lg:hidden absolute inset-0 h-full w-full object-cover object-right"
-        />
-        {/* Cinematic background — desktop */}
-        <img
-          src={heroImage}
-          alt=""
-          aria-hidden="true"
-          className="hidden lg:block absolute inset-0 h-full w-full object-cover object-center"
-        />
-        {/* Dark base overlay */}
-        <div className="absolute inset-0 bg-[var(--emerald)]/15" />
-        {/* Left gradient scrim */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background: isRtl
-              ? "linear-gradient(to left, rgba(8,28,22,0.92) 0%, rgba(8,28,22,0.60) 30%, rgba(8,28,22,0.55) 70%, rgba(8,28,22,0.50) 100%)"
-              : "linear-gradient(to right, rgba(8,28,22,0.92) 0%, rgba(8,28,22,0.60) 30%, rgba(8,28,22,0.20) 70%, rgba(8,28,22,0.05) 100%)",
-          }}
-        />
+        <div className={`absolute inset-0 ${isRtl ? "scale-x-[-1]" : ""}`}>
+          {/* Cinematic background — mobile */}
+          <img
+            src={heroImageMobile}
+            alt=""
+            aria-hidden="true"
+            className="lg:hidden absolute inset-0 h-full w-full object-cover object-right"
+          />
+          {/* Cinematic background — desktop */}
+          <img
+            src={heroImage}
+            alt=""
+            aria-hidden="true"
+            className="hidden lg:block absolute inset-0 h-full w-full object-cover object-center"
+          />
+          {/* Dark base overlay */}
+          <div className="absolute inset-0 bg-[var(--emerald)]/15" />
+          {/* Left gradient scrim */}
+          <div
+            className="absolute inset-0"
+            style={{
+              background: "linear-gradient(to right, rgba(8,28,22,0.92) 0%, rgba(8,28,22,0.60) 30%, rgba(8,28,22,0.20) 70%, rgba(8,28,22,0.05) 100%)",
+            }}
+          />
+        </div>
 
         {/* Content */}
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-24 flex-1 flex items-center w-full">
           <motion.div
-            className={`w-[58%] sm:w-[55%] lg:w-auto lg:max-w-2xl ${isRtl ? "text-right ms-auto" : ""}`}
+            className={`w-[47%] max-w-[11.5rem] min-[380px]:w-[52%] min-[380px]:max-w-[13rem] sm:w-[55%] sm:max-w-none lg:w-auto lg:max-w-2xl ${isRtl ? "text-right me-auto" : ""}`}
             initial={reduce ? false : { opacity: 0, x: isRtl ? 30 : -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
@@ -111,7 +111,7 @@ function HomePage() {
             <div className="inline-flex items-center gap-2 rounded-full border border-[var(--gold)]/40 bg-[var(--ivory)]/10 px-3 py-1 text-[11px] uppercase tracking-widest text-[var(--gold)]">
               <span className="h-1.5 w-1.5 rounded-full bg-[var(--gold)]" /> {t("hero.eyebrow")}
             </div>
-            <h1 className="mt-5 font-display text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.05] text-[var(--ivory)]">
+            <h1 className="mt-5 font-display text-[clamp(3rem,9vw,4rem)] sm:text-5xl lg:text-6xl font-semibold leading-[1.02] text-[var(--ivory)]">
               {t("hero.title1")}
               <span className="block text-[var(--gold)] italic">{t("hero.title2")}</span>
             </h1>
@@ -244,16 +244,16 @@ function HomePage() {
             <p className="mt-4 text-base text-muted-foreground">{t("method.sub")}</p>
             <p className="mt-3 text-sm text-foreground/70">{t("method.intro")}</p>
           </Reveal>
-          <div className="mt-14 relative">
+          <div className="relative mt-10 sm:mt-14">
             <div className="hidden lg:block absolute top-7 left-[12%] right-[12%] h-px z-0" style={{ backgroundColor: '#dea645' }} />
-            <div className="grid gap-8 lg:grid-cols-4">
+            <div className="grid gap-5 sm:gap-8 lg:grid-cols-4">
               {(t("method.steps", { returnObjects: true }) as any[]).map((s, i) => (
                 <Reveal key={i} delay={i * 0.08} className="text-center relative z-10">
-                  <div className="mx-auto grid h-14 w-14 place-items-center rounded-full gradient-emerald text-[var(--ivory)] font-display text-xl font-semibold shadow-luxe ring-4 ring-background">
+                  <div className="mx-auto grid h-12 w-12 place-items-center rounded-full gradient-emerald font-display text-lg font-semibold text-[var(--ivory)] shadow-luxe ring-4 ring-background sm:h-14 sm:w-14 sm:text-xl">
                     {i + 1}
                   </div>
-                  <h3 className="mt-5 font-display text-xl font-semibold">{s.t}</h3>
-                  <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{s.d}</p>
+                  <h3 className="mt-3.5 font-display text-lg font-semibold sm:mt-5 sm:text-xl">{s.t}</h3>
+                  <p className="mt-1.5 text-[13px] leading-snug text-muted-foreground sm:mt-2 sm:text-sm sm:leading-relaxed">{s.d}</p>
                 </Reveal>
               ))}
             </div>
