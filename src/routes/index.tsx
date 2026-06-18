@@ -152,15 +152,15 @@ function HomePage() {
             <p className="mt-4 text-base text-muted-foreground">{t("risk.sub")}</p>
             <p className="mt-4 text-sm text-foreground/70 leading-relaxed">{t("risk.intro")}</p>
           </Reveal>
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+          <div className="mt-10 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
             {(t("risk.cards", { returnObjects: true }) as any[]).map((c, i) => {
               const Icon = riskIcons[i];
               return (
                 <Reveal key={i} delay={i * 0.05}>
-                  <div className="group h-full rounded-2xl border border-border bg-card p-5 shadow-card hover:shadow-luxe hover:-translate-y-1 transition-all">
-                    <Icon className="h-8 w-8 text-destructive" />
-                    <h3 className="mt-4 font-semibold text-sm text-foreground">{c.t}</h3>
-                    <p className="mt-1.5 text-xs text-muted-foreground leading-relaxed">{c.d}</p>
+                  <div className="group h-full rounded-xl border border-border bg-card p-3.5 shadow-card transition-all hover:-translate-y-1 hover:shadow-luxe sm:rounded-2xl sm:p-5">
+                    <Icon className="h-5 w-5 text-destructive sm:h-8 sm:w-8" />
+                    <h3 className="mt-3 text-[13px] font-semibold leading-snug text-foreground sm:mt-4 sm:text-sm">{c.t}</h3>
+                    <p className="mt-1 text-[11px] leading-snug text-muted-foreground sm:mt-1.5 sm:text-xs sm:leading-relaxed">{c.d}</p>
                   </div>
                 </Reveal>
               );
